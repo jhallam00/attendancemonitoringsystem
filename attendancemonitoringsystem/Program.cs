@@ -41,6 +41,6 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
-await SeedData.SeedRolesAsync(app.Services); 
+await SeedData.SeedRolesAsync(app.Services); //seed roles for role aware access
 
 app.Run();

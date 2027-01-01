@@ -1,13 +1,13 @@
-﻿namespace attendancemonitoringsystem.Models
+﻿namespace attendancemonitoringsystem.Modules.Attendance
 {
-    public enum AttendanceStatus
+    public enum AttendanceStatus 
     {
         Absent,
         Present,
         Late,
         Excused
     }
-    public class Session
+    public class Session //class session to hold the details
     {
         public int Id { get; set; }
         public DateTime Time { get; set; }
@@ -16,7 +16,7 @@
         public string ModuleName { get; set; } = string.Empty;
     }
 
-    public class StudentModel
+    public class StudentModel //class to hold the student details
     {
         public int Id { get; set; }
         public string StudentId { get; set; } = string.Empty;
@@ -26,7 +26,7 @@
         public string StudentNumber { get; set; } = string.Empty;
     }
 
-    public class AttendanceRecord
+    public class AttendanceRecord //class to hold the attendance records
     {
         public int Id { get; set; }
         public int StudentId { get; set; }
@@ -40,8 +40,8 @@
         public AttendanceStatus Status { get; set; }
     }
 
-    public class AttendanceChange
-        {
+    public class AttendanceChange //class to hold the attendance change records - tutor override, FR05
+    {
         public int Id { get; set; }
         public int AttendanceRecordId { get; set; }
 

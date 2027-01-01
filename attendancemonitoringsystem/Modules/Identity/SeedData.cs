@@ -9,14 +9,16 @@ namespace attendancemonitoringsystem.Modules.Identity
             using var scope = services.CreateScope();
             var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
             var users = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
-            var testUsers = new[] { ("student001@ABC.com", "Student"), ("tutor001@ABC.com", "Tutor") };
+            var testUsers = new[] { ("student001@ABC.com", "Student"), ("tutor001@ABC.com", "Tutor") }; //assigning roles for role aware access 
 
             foreach (var (email, role) in testUsers)
             {
+                //check if role exists, if not create it
                 if (!await roleManager.RoleExistsAsync(role))
                 {
                     await roleManager.CreateAsync(new IdentityRole(role));
                 }
+                //assign role to existing user 
                     var user = await users.FindByEmailAsync(email);
                     if (user !=null && !await users.IsInRoleAsync(user, role))
                     {
