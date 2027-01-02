@@ -29,3 +29,21 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+.navbar {
+    background-color: #015e63;
+}
+
+    .navbar .navbar-brand {
+        color: white;
+        font-weight: bold;
+    }
+
+    .navbar .navbar-nav .nav-link.pill {
+        padding: 4px 16px;
+        margin-left: 8px;
+        border: none;
+        border-radius: 20px;
+        background-color: lightgray;
+        color: black;
+    }

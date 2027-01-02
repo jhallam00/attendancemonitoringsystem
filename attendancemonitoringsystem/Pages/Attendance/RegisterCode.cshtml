@@ -2,3 +2,15 @@
 @model attendancemonitoringsystem.Pages.Attendance.RegisterCodeModel
 @{
 }
+
+<div class="attendance-page">
+    <p>Welcome back, @(User.Identity.Name)</p>
+    <h2>Register Session Code</h2>
+
+    <form class="register-card" method="post">
+        <p>Current session:</p>
+        <label asp-for="sessionCode">Session Code:</label>
+        <input asp-for="sessionCode" inputmode="numeric" maxlength="6" />      
+        <button type="submit" class="register">Register</button>
+    </form>
+</div>

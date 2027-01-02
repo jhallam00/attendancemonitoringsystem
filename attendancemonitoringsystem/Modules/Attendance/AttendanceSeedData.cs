@@ -10,7 +10,7 @@ namespace attendancemonitoringsystem.Modules.Attendance
             using var scope = services.CreateScope();
             var data = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
 
-            //add student for proof of concept, 
+            //add student for proof of concept
             const string email = "student001@ABC.com";
             if (!await data.Students.AnyAsync(s => s.StudentId == email))
             {
